@@ -1,18 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: "Main (root) stack - orchestrates network, security, compute"
 
-# Deploy file này qua S3. Upload 3 nested stacks lên S3 trước, sau đó
-# truyền S3 URL vào TemplateURL bên dưới.
-#
-# Ví dụ deploy:
-#   aws cloudformation deploy \
-#     --template-file main.yaml \
-#     --stack-name lab-1 \
-#     --capabilities CAPABILITY_NAMED_IAM \
-#     --parameter-overrides \
-#         TemplateBaseUrl=https://s3.amazonaws.com/<your-bucket>/cfn \
-#         KeyName=keypair-nt548
-
 Parameters:
   ProjectName:
     Type: String
@@ -63,7 +51,6 @@ Parameters:
     Default: private-ec2
 
   # S3 base URL chứa nested stack templates (không có trailing slash)
-  # Ví dụ: https://s3.amazonaws.com/my-bucket/cfn
   TemplateBaseUrl:
     Type: String
 
